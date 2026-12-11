@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DAYS, ROOT, dayDir, dayFile, pad, unlockTime } from "./config.js";
 import { AocError, getInput, getPuzzle } from "./client.js";
+import { updateReadme } from "./readme.js";
 import { getDay, loadState, markSolved, saveState } from "./state.js";
 import { dim, formatWait, green, yellow } from "./term.js";
 
@@ -62,6 +63,7 @@ const syncProgress = (day, puzzle) => {
   });
   if (day === DAYS && puzzle.complete) markSolved(entry.part2);
   saveState(state);
+  updateReadme();
 };
 
 /**

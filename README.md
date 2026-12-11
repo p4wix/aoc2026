@@ -3,13 +3,38 @@
 Solutions in JavaScript with a small runner of my own. No dependencies,
 only Node 22 or newer.
 
-## Progress
+## Solutions
 
-<!--PROGRESS-->
+<!--SOLUTIONS-->
 
-**Stars: 0/24**
+![Day 01](https://badgen.net/badge/01/%E2%98%86%E2%98%86/gray)
+![Day 02](https://badgen.net/badge/02/%E2%98%86%E2%98%86/gray)
+![Day 03](https://badgen.net/badge/03/%E2%98%86%E2%98%86/gray)
+![Day 04](https://badgen.net/badge/04/%E2%98%86%E2%98%86/gray)
+![Day 05](https://badgen.net/badge/05/%E2%98%86%E2%98%86/gray)
+![Day 06](https://badgen.net/badge/06/%E2%98%86%E2%98%86/gray)
+![Day 07](https://badgen.net/badge/07/%E2%98%86%E2%98%86/gray)
+![Day 08](https://badgen.net/badge/08/%E2%98%86%E2%98%86/gray)
+![Day 09](https://badgen.net/badge/09/%E2%98%86%E2%98%86/gray)
+![Day 10](https://badgen.net/badge/10/%E2%98%86%E2%98%86/gray)
+![Day 11](https://badgen.net/badge/11/%E2%98%86%E2%98%86/gray)
+![Day 12](https://badgen.net/badge/12/%E2%98%86%E2%98%86/gray)
 
-<!--/PROGRESS-->
+<!--/SOLUTIONS-->
+
+_Click a badge to go to the specific day._
+
+## Results
+
+<!--RESULTS-->
+
+**Stars: 0/24** · total time: 0µs
+
+| Day | Puzzle | Stars | Part 1 | Part 2 |
+| --- | ------ | ----- | -----: | -----: |
+| [01](src/day01/solution.js) | [Dusty Shed](https://adventofcode.com/2026/day/1) |  | - | - |
+
+<!--/RESULTS-->
 
 ## Setup
 

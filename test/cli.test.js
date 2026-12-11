@@ -105,6 +105,10 @@ test("fetch, test, submit and unlock part 2", async (t) => {
   assert.match(output, /Part 1 solved/);
   assert.equal(JSON.parse(file("src/day01/expected.json")).part2, "6");
   assert.match(file("README.md"), /Stars: 1\/24/);
+  assert.match(
+    file("README.md"),
+    /badge\/01\/%E2%98%85%E2%98%86\/yellow\)\]\(src\/day01\)/,
+  );
 
   assert.match(await aoc("run", "1"), /✓ accepted answer/);
   assert.match(await aoc("all"), /01 +✓/);

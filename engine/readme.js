@@ -4,7 +4,27 @@ import { DAYS, ROOT, pad, puzzleUrl } from "./config.js";
 import { loadState } from "./state.js";
 import { formatTime } from "./term.js";
 
-const MARKERS = /(<!--PROGRESS-->)[\s\S]*(<!--\/PROGRESS-->)/;
+const STAR = "%E2%98%85"; // ★
+const NO_STAR = "%E2%98%86"; // ☆
+const COLORS = ["gray", "yellow", "green"]; // by number of stars
+
+/** One badge per day, linking to the solution once it has a star. */
+export const dayBadges = (state) =>
+  Array.from({ length: DAYS }, (_, index) => {
+    const day = pad(index + 1);
+    const entry = state.days[index + 1];
+    const stars = [entry?.part1, entry?.part2].filter((p) => p?.solved).length;
+    const icons = STAR.repeat(stars) + NO_STAR.repeat(2 - stars);
+    const badge = `![Day ${day}](https://badgen.net/badge/${day}/${icons}/${COLORS[stars]})`;
+    return stars ? `[${badge}](src/day${day})` : badge;
+  }).join("\n");
+
+/** Replaces everything between <!--NAME--> and <!--/NAME-->. */
+const fillSection = (text, name, content) =>
+  text.replace(
+    new RegExp(`<!--${name}-->[\\s\\S]*?<!--/${name}-->`),
+    () => `<!--${name}-->\n\n${content}\n\n<!--/${name}-->`,
+  );
 
 export const progressTable = (state) => {
   const rows = [];
@@ -40,10 +60,9 @@ export const progressTable = (state) => {
 export const updateReadme = () => {
   const file = path.join(ROOT, "README.md");
   if (!fs.existsSync(file)) return;
-  const readme = fs.readFileSync(file, "utf8");
-  const table = progressTable(loadState());
-  fs.writeFileSync(
-    file,
-    readme.replace(MARKERS, (_, open, close) => `${open}\n\n${table}\n\n${close}`),
-  );
+  const state = loadState();
+  let readme = fs.readFileSync(file, "utf8");
+  readme = fillSection(readme, "SOLUTIONS", dayBadges(state));
+  readme = fillSection(readme, "RESULTS", progressTable(state));
+  fs.writeFileSync(file, readme);
 };
