@@ -1,0 +1,13 @@
+node_modules
+.env
+
+# Advent of Code asks not to redistribute puzzle inputs or texts
+src/day*/input*.txt
+src/day*/example*.txt
+src/day*/expected.json
+
+*.log
+.DS_Store
+.idea
+.vscode
+.claude

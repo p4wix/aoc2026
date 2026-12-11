@@ -1,0 +1,19 @@
+{
+  "name": "aoc2026",
+  "version": "1.0.0",
+  "description": "Advent of Code 2026 - solutions and a zero-dependency runner",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node engine/cli.js",
+    "solve": "node engine/cli.js run",
+    "submit": "node engine/cli.js submit",
+    "all": "node engine/cli.js all",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "author": "Paweł Biniak",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  }
+}
